@@ -46,6 +46,13 @@ function App() {
     ));
   }
 
+   // Count incomplete tasks
+  const remainingTodos = todos.filter(function(todo) {
+    return todo.done === false;
+  });
+
+  const tasksLeft = remainingTodos.length;
+
   // Array of Travel Packages
   const packages = [
     { title: "Paris Holiday", region: "Europe", price: 8000 },
@@ -197,12 +204,11 @@ function App() {
           </li>
         ))}
       </ul>
+                  <p>{tasksLeft} tasks left</p>
 
-      {/* Remaining Tasks */}
 
-      <p>
-        {todos.filter((todo) => !todo.done).length} tasks left
-      </p>
+
+
 
     </div>
   );
