@@ -9,9 +9,9 @@ function App() {
 
   // TO-DO List
   const [todos, setTodos] = useState([
-    { id: 1, text: "Learn React" },
-    { id: 2, text: "Learn Next.js" },
-    { id: 3, text: "Learn Node.js" }
+    { id: 1, text: "Learn React", done: false },
+    { id: 2, text: "Learn Next.js", done: false },
+    { id: 3, text: "Learn Node.js", done: false }
   ]);
 
   const [text, setText] = useState('');
@@ -24,7 +24,8 @@ function App() {
 
     const newItem = {
       id: Date.now(),
-      text: text
+      text: text,
+      done: false
     };
 
     setTodos([...todos, newItem]);
@@ -34,6 +35,15 @@ function App() {
   // Delete Todo Function
   function deleteTodo(id) {
     setTodos(todos.filter((t) => t.id !== id));
+  }
+
+  // Mark Todo as Done
+  function toggleTodo(id) {
+    setTodos(todos.map((todo) =>
+      todo.id === id
+        ? { ...todo, done: !todo.done }
+        : todo
+    ));
   }
 
   // Array of Travel Packages
@@ -130,30 +140,69 @@ function App() {
 
       <h1>My To-Do List</h1>
 
-      <input
-        type="text"
-        placeholder="Enter your task"
-        value={text}
-        onChange={(e) => setText(e.target.value)}
-      />
+      {/* Add Todo using Enter key or button */}
+
+      <form onSubmit={(e) => {
+        e.preventDefault();
+        AddTodo();
+      }}>
+
+        <input
+          type="text"
+          placeholder="Enter your task"
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+        />
+
+        <button type="submit">
+          Add
+        </button>
+
+      </form>
 
       <p>You typed: {text}</p>
 
-      <button onClick={AddTodo}>
-        Add
-      </button>
+      {/* Display Todos */}
 
       <ul>
         {todos.map((todo) => (
           <li key={todo.id}>
-            {todo.text}
+
+            {/* Checkbox to mark as done */}
+
+            <input
+              type="checkbox"
+              checked={todo.done}
+              onChange={() => toggleTodo(todo.id)}
+            />
+
+            {/* Line-through when completed */}
+
+            <span
+              style={{
+                textDecoration: todo.done
+                  ? 'line-through'
+                  : 'none'
+              }}
+            >
+              {todo.text}
+            </span>
+
+            {/* Delete Todo */}
 
             <button onClick={() => deleteTodo(todo.id)}>
               Delete
             </button>
+
           </li>
         ))}
       </ul>
+
+      {/* Remaining Tasks */}
+
+      <p>
+        {todos.filter((todo) => !todo.done).length} tasks left
+      </p>
 
     </div>
   );
