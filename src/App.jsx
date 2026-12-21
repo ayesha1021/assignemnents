@@ -1,9 +1,10 @@
 import {useState} from 'react';
-import Greeting from './components/greeting';
+import Greeting from './components/Greeting';
 import './App.css';
 function App(){
          const [count, setCount] = useState(0);
          const [showDetails, setShowDetails] = useState(false);
+         
          //array of travel pacakges
          const packages = [
 
@@ -26,13 +27,12 @@ console.log("Affordable Trips:", affordableTrips);
 
 
 //Sort Cheapest first
-const cheapestTrips = packages.sort((a, b) => a.price - b.price);
+const cheapestTrips = [...packages].sort((a, b) => a.price - b.price);
 console.log("Cheapest Trips:", cheapestTrips);
 
 //Only Packages titles
 const titles = packages.map((trip) => trip.title);
 console.log("Package Titles:", titles);
-<hr/>
 
   return(
     <div className="App">
@@ -43,7 +43,7 @@ console.log("Package Titles:", titles);
 
        {/* counter */}
       
-        <h1 style={{color:count > 10 ? 'red' :'black'}}>
+        <h1 style={{color:count >= 10 ? 'red' :'black'}}>
           {count}
         </h1>
         <button onClick={()=>setCount(count + 1)}>Increment +</button>
@@ -65,8 +65,8 @@ console.log("Package Titles:", titles);
         {/* Six Pakages */}
          <div>
 
-        {packages.map((trip, index) => (
-          <div  key={index}>
+        {packages.map((trip, id) => (
+          <div  key={id}>
 
             <h2>{trip.title}</h2>
 
